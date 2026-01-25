@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import { ProtectedRoute } from "./ProtectedRoute";
 
 // 관리자 권한 보호 컴포넌트
 function AdminRoute({ children }) {
@@ -24,15 +25,15 @@ const Loading = <div>고객센터 페이지 로딩 중...</div>;
 
 const HelpNoticePage = lazy(() => import("../pages/helpcenter/HelpNoticePage"));
 const HelpFaqPage = lazy(() => import("../pages/helpcenter/HelpFaqPage"));
-const HelpInquiryPage = lazy(() =>
-  import("../pages/helpcenter/HelpInquiryPage")
+const HelpInquiryPage = lazy(
+  () => import("../pages/helpcenter/HelpInquiryPage"),
 );
 
-const NoticeWritePage = lazy(() =>
-  import("../pages/helpcenter/admin/NoticeWritePage")
+const NoticeWritePage = lazy(
+  () => import("../pages/helpcenter/admin/NoticeWritePage"),
 );
-const NoticeEditPage = lazy(() =>
-  import("../pages/helpcenter/admin/NoticeEditPage")
+const NoticeEditPage = lazy(
+  () => import("../pages/helpcenter/admin/NoticeEditPage"),
 );
 
 const helpRouter = () => {
@@ -57,7 +58,9 @@ const helpRouter = () => {
       path: "inquiry",
       element: (
         <Suspense fallback={Loading}>
-          <HelpInquiryPage />
+          <ProtectedRoute>
+            <HelpInquiryPage />
+          </ProtectedRoute>
         </Suspense>
       ),
     },

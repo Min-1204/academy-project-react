@@ -3,7 +3,8 @@ import { createBrowserRouter } from "react-router-dom";
 import adminRouter from "./adminRouter";
 import mypageRouter from "./mypageRouter";
 import helpRouter from "./helpRouter";
-import { ProtectedAdminLayout } from "./ProtectedLayout";
+import { ProtectedAdminRoute } from "./ProtectedRoute";
+import AdminIndex from "../pages/admin/AdminIndex";
 
 const Main = lazy(() => import("../pages/mainpage/MainPage"));
 const LoginPage = lazy(() => import("../pages/user/LoginPage"));
@@ -21,8 +22,8 @@ const OrderComplete = lazy(() => import("../pages/order/OrderCompletePage"));
 const Cart = lazy(() => import("../pages/cart/CartPage"));
 
 const Helpcenter = lazy(() => import("../pages/helpcenter/HelpCenterPage"));
-const ProductQuestionPage = lazy(() =>
-  import("../components/productquestion/ProductQuestion")
+const ProductQuestionPage = lazy(
+  () => import("../components/productquestion/ProductQuestion"),
 );
 
 const SearchResultPage = lazy(() => import("../pages/search/SearchResultPage"));
@@ -123,7 +124,9 @@ const root = createBrowserRouter([
     path: "admin",
     element: (
       <Suspense fallback={Loading}>
-        <ProtectedAdminLayout />
+        <ProtectedAdminRoute>
+          <AdminIndex />
+        </ProtectedAdminRoute>
       </Suspense>
     ),
     children: adminRouter(),
