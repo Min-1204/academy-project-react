@@ -21,8 +21,10 @@ export default function Header() {
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
+    if (!user?.id) return;
+
     const fetchActivePoint = async () => {
-      const data = await getActivePoints(user?.id);
+      const data = await getActivePoints(user.id);
       setPoint(data);
     };
     fetchActivePoint();
@@ -31,7 +33,7 @@ export default function Header() {
   useEffect(() => {
     const timer = setInterval(
       () => setCurrent((prev) => (prev + 1) % notices.length),
-      3500
+      3500,
     );
     return () => clearInterval(timer);
   }, [notices.length]);
@@ -107,7 +109,7 @@ export default function Header() {
                           // 새 탭에서 여는 로직
                           const newWindow = window.open(
                             "/admin/products",
-                            "_blank"
+                            "_blank",
                           );
                           // 보안을 위해 opener 접근 차단
                           if (newWindow) newWindow.opener = null;
